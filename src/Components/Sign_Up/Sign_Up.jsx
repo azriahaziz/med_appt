@@ -1,24 +1,66 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { API_URL } from "../../config";
 import "./Sign_Up.css";
 import doctorImage from "../../assets/doctor.png";
 
 function Sign_Up() {
+  const [role, setRole] = useState("");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [message, setMessage] = useState("");
+  const [showerr, setShowerr] = useState("");
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
-  function handleSubmit(event) {
+  // Register the user using the Express server API.
+  async function register(event) {
     event.preventDefault();
-    // Native browser validation runs before submission.
-    // No backend call is made by this front-end prototype.
-    setMessage(
-      "Form validated successfully. This is a preview; no account has been created."
-    );
+    setShowerr("");
+    setLoading(true);
+
+    try {
+      const response = await fetch(`${API_URL}/api/auth/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        // Role is required by the form but is not stored by the supplied API.
+        body: JSON.stringify({ name: name.trim(), email: email.trim(),
+          password, phone: phone.trim() }),
+      });
+
+      const json = await response.json();
+
+      if (response.ok && json.authtoken) {
+        sessionStorage.setItem("auth-token", json.authtoken);
+        sessionStorage.setItem("name", name.trim());
+        sessionStorage.setItem("phone", phone.trim());
+        sessionStorage.setItem("email", email.trim());
+
+        // Tell the Navbar to update its authentication state.
+        window.dispatchEvent(new Event("auth-change"));
+        navigate("/", { replace: true });
+      } else if (Array.isArray(json.errors) && json.errors.length) {
+        setShowerr(json.errors.map((error) => error.msg || "Invalid input.").join(" "));
+      } else {
+        setShowerr(typeof json.error === "string" ? json.error : "Registration failed. Please try again.");
+      }
+    } catch (error) {
+      setShowerr("Unable to complete registration. Check that the server is running and try again.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   function handleReset() {
+    setRole("");
+    setName("");
+    setEmail("");
+    setPhone("");
+    setPassword("");
     setShowPassword(false);
-    setMessage("");
+    setShowerr("");
   }
 
   return (
@@ -42,13 +84,14 @@ function Sign_Up() {
         <form
           className="signup-form"
           id="signup-form"
-          onSubmit={handleSubmit}
+          method="POST"
+          onSubmit={register}
           onReset={handleReset}
-          onChange={() => setMessage("")}
+          onChange={() => setShowerr("")}
         >
           <div className="field">
             <label htmlFor="role">Role <span className="required-mark" aria-hidden="true">*</span></label>
-            <select id="role" name="role" defaultValue="" required>
+            <select id="role" name="role" value={role} onChange={(e) => setRole(e.target.value)} required>
               <option value="" disabled>Select your role</option>
               <option value="Doctor">Doctor</option>
               <option value="Patient">Patient</option>
@@ -61,6 +104,8 @@ function Sign_Up() {
               type="text"
               id="name"
               name="name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
               placeholder="Enter your full name"
               autoComplete="name"
               required
@@ -73,6 +118,8 @@ function Sign_Up() {
               type="tel"
               id="phone"
               name="phone"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
               placeholder="e.g. +60 12 345 6789"
               autoComplete="tel"
               required
@@ -85,6 +132,8 @@ function Sign_Up() {
               type="email"
               id="email"
               name="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email address"
               autoComplete="email"
               required
@@ -98,6 +147,8 @@ function Sign_Up() {
                 type={showPassword ? "text" : "password"}
                 id="password"
                 name="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
                 placeholder="Create a password"
                 minLength={8}
                 autoComplete="new-password"
@@ -121,15 +172,15 @@ function Sign_Up() {
           </div>
 
           <div className="form-actions">
-            <button type="submit" className="button button-primary signup-submit">
-              Submit
+            <button type="submit" className="button button-primary signup-submit" disabled={loading}>
+              {loading ? "Registering..." : "Submit"}
             </button>
-            <button type="reset" className="button button-secondary reset-button">
+            <button type="reset" className="button button-secondary reset-button" disabled={loading}>
               Reset
             </button>
           </div>
 
-          {message && <p className="form-status" role="status">{message}</p>}
+          {showerr && <p className="error-text" role="alert" style={{ color: "#a93432", fontSize: "14px", margin: 0 }}>{showerr}</p>}
         </form>
 
         <p className="account-prompt">

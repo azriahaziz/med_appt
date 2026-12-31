@@ -37,8 +37,8 @@ function Landing_page() {
               <span aria-hidden="true">→</span>
             </Link>
 
-            <a href="/reviews" className="hero-text-link">
-              Reviews
+            <a href="/instant-consultation" className="hero-text-link">
+              Instant Consultation
               <span aria-hidden="true">›</span>
             </a>
           </div>

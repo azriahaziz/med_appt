@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StayHealthy | Login</title>
+  <link rel="stylesheet" href="Login.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav aria-label="Main navigation">
+      <div class="navbar">
+        <a class="brand" href="../Navbar/Navbar.html" aria-label="StayHealthy home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M11 3.5h6v7.5h7.5v6H17v7.5h-6V17H3.5v-6H11V3.5Z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M11 17l6-6" stroke="#087b70" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">Stay<span>Healthy</span></span>
+        </a>
+        <div class="nav-links">
+          <a class="nav-link" href="../Navbar/Navbar.html">Home</a>
+          <a class="nav-link" href="/appointments">Appointments</a>
+          <a class="nav-link" href="/reviews">Reviews</a>
+        </div>
+        <div class="auth-actions">
+          <a class="button button-secondary" href="../Sign_Up/Sign_Up.html">Sign Up</a>
+          <a class="button button-primary" href="Login.html" aria-current="page">Login</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main class="login-layout">
+    <figure class="login-visual">
+      <img src="doctor.png" alt="A friendly physician in a consultation room">
+      <figcaption class="login-caption">Healthcare for every community.</figcaption>
+    </figure>
+    <section class="login-panel" aria-labelledby="login-heading">
+      <h1 id="login-heading">Welcome back</h1>
+      <p class="login-intro">Log in to your StayHealthy account to manage your care.</p>
+      <form class="login-form" id="login-form" method="post">
+        <div class="field">
+          <label for="email">Email <span class="required-mark" aria-hidden="true">*</span></label>
+          <input type="email" id="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="password">Password <span class="required-mark" aria-hidden="true">*</span></label>
+          <div class="password-wrap">
+            <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+            <button type="button" class="password-toggle" id="password-toggle" aria-controls="password" aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="button button-primary login-submit">Login</button>
+        </div>
+        <p class="form-status" id="form-status" role="status" hidden></p>
+      </form>
+      <p class="account-prompt">Don't have an account? <a href="../Sign_Up/Sign_Up.html">Sign Up</a></p>
+    </section>
+  </main>
+  <script>
+    // Native browser validation runs before the submit handler.
+    // No credentials are transmitted or stored in this front-end preview.
+    const form = document.getElementById("login-form");
+    const status = document.getElementById("form-status");
+    const password = document.getElementById("password");
+    const toggle = document.getElementById("password-toggle");
+
+    toggle.addEventListener("click", () => {
+      const visible = password.type === "password";
+      password.type = visible ? "text" : "password";
+      toggle.textContent = visible ? "Hide" : "Show";
+      toggle.setAttribute("aria-pressed", String(visible));
+      toggle.setAttribute("aria-label", visible ? "Hide password" : "Show password");
+    });
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      status.textContent = "Form validated successfully. This is a preview; no authentication has been performed.";
+      status.hidden = false;
+    });
+    form.addEventListener("input", () => { status.hidden = true; });
+  </script>
+</body>
+</html>

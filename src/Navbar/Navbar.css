@@ -1,0 +1,152 @@
+:root {
+  --white: #ffffff;
+  --background: #f6f9f8;
+  --ink: #193d3b;
+  --muted: #536764;
+  --teal: #087b70;
+  --teal-dark: #05665d;
+  --tint: #e9f5f2;
+  --line: #e4ebe8;
+  --font: "Inter", "Segoe UI", Arial, sans-serif;
+  --header-height: 88px;
+  --container: 1280px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+.site-header {
+  width: 100%;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+/* Figma: Header > Container (horizontal Auto Layout, space between) */
+.navbar {
+  height: var(--header-height);
+  max-width: calc(var(--container) + 64px);
+  margin: 0 auto;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+}
+/* Figma: Brand (horizontal Auto Layout, gap 12) */
+.brand {
+  width: max-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: var(--white);
+  background: var(--teal);
+}
+.brand-name {
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.85px;
+  white-space: nowrap;
+}
+.brand-name span { color: var(--teal); }
+/* Figma: Navigation links (horizontal Auto Layout, gap 8) */
+.nav-links, .auth-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  min-height: 44px;
+  padding: 0 17px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background .18s ease, color .18s ease;
+}
+.nav-link:hover { color: var(--teal); background: #f4f8f7; }
+.nav-link[aria-current="page"] {
+  background: var(--tint);
+  color: var(--teal-dark);
+  font-weight: 600;
+}
+/* Figma: Account actions (horizontal Auto Layout, gap 12) */
+.auth-actions { justify-content: flex-end; gap: 12px; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 23px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background .18s ease, border-color .18s ease;
+}
+.button-secondary {
+  color: var(--teal-dark);
+  border-color: #bdd8d1;
+  background: var(--white);
+}
+.button-secondary:hover { background: var(--tint); border-color: var(--teal); }
+.button-primary { color: var(--white); background: var(--teal); }
+.button-primary:hover { background: var(--teal-dark); }
+a:focus-visible {
+  outline: 3px solid #80c8b9;
+  outline-offset: 3px;
+}
+/* Keep all menu choices visible on smaller screens. */
+@media (max-width: 900px) {
+  .navbar {
+    height: auto;
+    min-height: 88px;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    padding: 16px 24px;
+  }
+  .nav-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 480px) {
+  .navbar { grid-template-columns: 1fr; padding: 14px 16px; }
+  .nav-links { grid-row: auto; gap: 4px; }
+  .nav-link { padding: 0 12px; }
+  .auth-actions { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+

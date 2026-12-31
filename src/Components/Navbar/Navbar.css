@@ -125,6 +125,13 @@ a:focus-visible {
   outline: 3px solid #80c8b9;
   outline-offset: 3px;
 }
+
+.account-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #193d3b;
+    white-space: nowrap;
+}
 /* Keep all menu choices visible on smaller screens. */
 @media (max-width: 900px) {
   .navbar {

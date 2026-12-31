@@ -6,29 +6,44 @@ function Navbar() {
   const [isLoggedIn, setIsLoggedIn] = useState(
     () => Boolean(sessionStorage.getItem("auth-token"))
   );
+  const [username, setUsername] = useState(
+    () => (sessionStorage.getItem("email") || "").split("@")[0]
+  );
   const navigate = useNavigate();
   const location = useLocation();
 
   // Read the session again when the route changes or authentication changes.
   useEffect(() => {
     const syncAuth = () => {
-      setIsLoggedIn(Boolean(sessionStorage.getItem("auth-token")));
+        const token = sessionStorage.getItem("auth-token");
+        const email = sessionStorage.getItem("email") || "";
+
+        setIsLoggedIn(Boolean(token));
+        setUsername(token ? email.split("@")[0] : "");
     };
 
     syncAuth();
-    window.addEventListener("auth-change", syncAuth);
-    return () => window.removeEventListener("auth-change", syncAuth);
-  }, [location.pathname]);
 
-  function handleLogout() {
-    // Clear only the keys associated with this app's authentication.
-    ["auth-token", "name", "phone", "email"].forEach((key) => {
-      sessionStorage.removeItem(key);
-    });
-    setIsLoggedIn(false);
-    window.dispatchEvent(new Event("auth-change"));
-    navigate("/", { replace: true });
-  }
+    window.addEventListener("auth-change", syncAuth);
+
+    return () => {
+        window.removeEventListener("auth-change", syncAuth);
+    };
+}, [location.pathname]);
+
+    function handleLogout() {
+        sessionStorage.removeItem("auth-token");
+        sessionStorage.removeItem("name");
+        sessionStorage.removeItem("phone");
+        sessionStorage.removeItem("email");
+
+        setIsLoggedIn(false);
+        setUsername("");
+
+        window.dispatchEvent(new Event("auth-change"));
+
+        navigate("/", { replace: true });
+    }
 
   return (
     <div>
@@ -51,18 +66,35 @@ function Navbar() {
               <NavLink className="nav-link" to="/reviews">Reviews</NavLink>
             </div>
 
+            
             <div className="auth-actions">
-              {isLoggedIn ? (
-                <button type="button" className="button button-primary" onClick={handleLogout}>
-                  Logout
-                </button>
-              ) : (
+            {isLoggedIn ? (
                 <>
-                  <NavLink className="button button-secondary" to="/signup">Sign Up</NavLink>
-                  <NavLink className="button button-primary" to="/login">Login</NavLink>
+                <span className="account-name">
+                    Welcome, {username}
+                </span>
+
+                <button
+                    type="button"
+                    className="button button-primary"
+                    onClick={handleLogout}
+                >
+                    Logout
+                </button>
                 </>
-              )}
+            ) : (
+                <>
+                <NavLink className="button button-secondary" to="/signup">
+                    Sign Up
+                </NavLink>
+
+                <NavLink className="button button-primary" to="/login">
+                    Login
+                </NavLink>
+                </>
+            )}
             </div>
+
           </div>
         </nav>
       </header>

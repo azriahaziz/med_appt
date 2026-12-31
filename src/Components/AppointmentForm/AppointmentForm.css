@@ -1,0 +1,183 @@
+/* StayHealthy appointment form */
+.af-form,
+.af-form * {
+  box-sizing: border-box;
+}
+
+.af-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: #193d3b;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  margin-top: 20px;
+}
+
+.af-doctor {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-radius: 9px;
+  padding: 14px 16px;
+  background: #f4f8f6;
+  border: 1px solid #e2ece6;
+}
+
+.af-doctor strong { font-size: 15px; }
+.af-doctor span { color: #05665d; font-size: 13px; }
+
+.af-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.af-field label,
+.af-time-field legend {
+  font-size: 14px;
+  font-weight: 600;
+  color: #193d3b;
+}
+
+.af-field label span,
+.af-time-field legend span { color: #087b70; }
+
+.af-field input {
+  min-height: 49px;
+  min-width: 0;
+  width: 100%;
+  border: 1px solid #cbdcd6;
+  border-radius: 8px;
+  padding: 11px 13px;
+  font: inherit;
+  font-size: 14px;
+  color: #193d3b;
+  background: #fff;
+  transition: border-color .18s, box-shadow .18s;
+}
+
+.af-field input:focus {
+  outline: none;
+  border-color: #087b70;
+  box-shadow: 0 0 0 3px rgba(8,123,112,.12);
+}
+
+.af-field input::placeholder { color: #73847f; }
+
+.af-help {
+  color: #536764;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.af-time-field {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.af-time-field legend {
+  padding: 0;
+  margin-bottom: 10px;
+}
+
+.af-time-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 9px;
+  margin-bottom: 8px;
+}
+
+.af-slot { position: relative; min-width: 0; }
+
+.af-slot input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.af-slot label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 8px;
+  border: 1px solid #cbdcd6;
+  border-radius: 8px;
+  background: white;
+  color: #536764;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color .18s, background .18s;
+}
+
+.af-slot input:checked + label {
+  border-color: #087b70;
+  background: #e9f5f2;
+  color: #05665d;
+  font-weight: 700;
+}
+
+.af-slot input:focus-visible + label {
+  outline: 3px solid #80c8b9;
+  outline-offset: 3px;
+}
+
+.af-slot input:not(:disabled) + label:hover { border-color: #087b70; }
+.af-slot input:disabled + label { opacity: .55; cursor: not-allowed; }
+
+.af-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.af-actions button {
+  min-height: 48px;
+  padding: 10px 15px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}
+
+.af-confirm {
+  flex: 2;
+  background: #087b70;
+  color: white;
+}
+
+.af-confirm:hover { background: #05665d; }
+
+.af-actions .af-cancel {
+  flex: 1;
+  background: white;
+  border-color: #cbdcd6;
+  color: #05665d;
+}
+
+.af-cancel:hover { background: #e9f5f2; }
+.af-actions button:disabled { opacity: .6; cursor: not-allowed; }
+.af-actions button:focus-visible { outline: 3px solid #80c8b9; outline-offset: 3px; }
+
+.af-error,
+.af-message {
+  font-size: 13px;
+  line-height: 1.5;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 0;
+}
+
+.af-error { background: #fdf0ef; color: #a93432; }
+.af-message { background: #e9f5f2; color: #05665d; }
+
+@media (max-width: 380px) {
+  .af-actions { flex-direction: column; }
+}

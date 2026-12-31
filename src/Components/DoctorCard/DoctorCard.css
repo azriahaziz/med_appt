@@ -1,0 +1,228 @@
+/* StayHealthy reusable Doctor Card */
+.dc-card,
+.dc-card * {
+  box-sizing: border-box;
+}
+
+.dc-card {
+  width: 100%;
+  min-width: 0;
+  max-width: 412px;
+  border: 1px solid #dae6e0;
+  border-radius: 14px;
+  background: #fff;
+  padding: 24px;
+  box-shadow: 0 3px 12px rgba(25, 61, 59, 0.035);
+  color: #193d3b;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+.dc-profile {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  min-width: 0;
+}
+
+.dc-photo {
+  display: block;
+  width: 94px;
+  height: 94px;
+  flex: 0 0 94px;
+  border-radius: 11px;
+  background-color: #e6f0eb;
+  background-image: url("./doctor-portraits.png");
+  background-size: 300% auto;
+  background-repeat: no-repeat;
+}
+
+.dc-portrait-1 { background-position: left center; }
+.dc-portrait-2 { background-position: center center; }
+.dc-portrait-3 { background-position: right center; }
+
+.dc-custom-photo {
+  object-fit: cover;
+  background-image: none;
+}
+
+.dc-identity { min-width: 0; }
+
+.dc-identity h3 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  line-height: 1.25;
+  color: #193d3b;
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+
+.dc-specialty {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: #05665d;
+}
+
+.dc-career-profile {
+  margin: 16px 0 0;
+  color: #536764;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.dc-details {
+  margin: 21px 0;
+  padding: 17px 0;
+  border-top: 1px solid #e4ebe8;
+  border-bottom: 1px solid #e4ebe8;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: 10px;
+}
+
+.dc-detail {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: #536764;
+  font-size: 14px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.dc-detail strong { color: #193d3b; font-weight: 700; }
+.dc-detail svg { flex-shrink: 0; }
+.dc-rating { justify-content: flex-end; }
+
+.dc-book-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 17px;
+  border: 0;
+  border-radius: 9px;
+  background: #087b70;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.dc-book-button:hover { background: #05665d; }
+.dc-book-button:focus-visible,
+.dc-close-button:focus-visible {
+  outline: 3px solid #80c8b9;
+  outline-offset: 3px;
+}
+
+/* Local booking dialog */
+.dc-dialog {
+  box-sizing: border-box;
+  width: min(480px, calc(100vw - 32px));
+  border: 1px solid #e4ebe8;
+  border-radius: 16px;
+  padding: 27px;
+  color: #193d3b;
+  background: white;
+  box-shadow: 0 16px 80px rgba(12, 42, 39, 0.22);
+  font-family: inherit;
+}
+
+.dc-dialog::backdrop { background: rgba(10, 32, 30, 0.42); }
+
+.dc-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.dc-dialog-header h2 {
+  font-size: 24px;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.dc-close-button {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #e4ebe8;
+  border-radius: 8px;
+  background: white;
+  color: #193d3b;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.dc-booking-doctor {
+  color: #536764;
+  font-size: 14px;
+  margin: 9px 0 22px;
+}
+
+.dc-booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.dc-booking-form label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dc-booking-form input,
+.dc-booking-form select {
+  width: 100%;
+  min-height: 48px;
+  margin-bottom: 10px;
+  border: 1px solid #cbdcd6;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #193d3b;
+  background: white;
+  font: inherit;
+}
+
+.dc-booking-form input:focus,
+.dc-booking-form select:focus {
+  border-color: #087b70;
+  outline: 3px solid #e9f5f2;
+}
+
+.dc-booking-form .dc-book-button {
+  justify-content: center;
+}
+
+.dc-booking-message {
+  margin: 4px 0 0;
+  border-radius: 8px;
+  background: #e9f5f2;
+  color: #05665d;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .dc-card { padding: 18px; }
+  .dc-profile { gap: 12px; }
+  .dc-photo {
+    width: 76px;
+    height: 76px;
+    flex-basis: 76px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-book-button { transition: none; }
+}

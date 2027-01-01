@@ -1,0 +1,251 @@
+/* StayHealthy reviews — consultation table */
+.rf-page,
+.rf-page * {
+  box-sizing: border-box;
+}
+
+.rf-page {
+  max-width: 1344px;
+  margin: 0 auto;
+  padding: 48px 32px 64px;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  color: #193d3b;
+}
+
+.rf-page-heading h1 {
+  margin: 0 0 24px;
+  font-size: 40px;
+  line-height: 1.13;
+  font-weight: 700;
+  letter-spacing: -1.9px;
+}
+
+.rf-table-card {
+  background: #fff;
+  border: 1px solid #dae6e0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(25, 61, 59, .035);
+}
+
+.rf-table-scroll { overflow-x: auto; }
+.rf-table-scroll:focus-visible { outline: 2px solid #087b70; outline-offset: -2px; }
+
+.rf-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.5;
+  min-width: 740px;
+}
+
+.rf-table th {
+  font-weight: 600;
+  color: #536764;
+  background: #f4f8f6;
+  padding: 14px;
+  border-block: 1px solid #e4ebe8;
+}
+
+.rf-table td {
+  padding: 20px 14px;
+  vertical-align: middle;
+  border-bottom: 1px solid #e4ebe8;
+}
+
+.rf-table th:first-child, .rf-table td:first-child { padding-left: 22px; }
+.rf-table th:last-child, .rf-table td:last-child { padding-right: 22px; }
+.rf-table tr:last-child td { border-bottom: 0; }
+
+.rf-secondary {
+  display: block;
+  color: #536764;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.rf-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 12px;
+  white-space: nowrap;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.rf-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.rf-status-pending { background: #fff3df; color: #805824; }
+.rf-status-done { background: #e9f5f2; color: #05665d; }
+
+.rf-empty {
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.rf-empty h3 { margin: 0 0 9px; font-size: 18px; }
+.rf-empty p { margin: 0 0 20px; color: #536764; font-size: 14px; }
+
+.rf-link {
+  display: inline-block;
+  color: #fff;
+  background: #087b70;
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rf-link:hover { background: #05665d; }
+.rf-link:focus-visible { outline: 3px solid #80c8b9; outline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .rf-page { padding: 34px 24px 40px; }
+  .rf-page-heading h1 { font-size: 37px; }
+}
+
+@media (max-width: 520px) {
+  .rf-page { padding: 28px 16px 38px; }
+  .rf-page-heading h1 { font-size: 32px; letter-spacing: -1px; }
+}
+
+/* Feedback action button */
+.rf-feedback-button {
+  min-width: 140px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 7px;
+  color: #fff;
+  background: #087b70;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rf-feedback-button:hover:not(:disabled) { background: #05665d; }
+.rf-feedback-button:focus-visible { outline: 3px solid #80c8b9; outline-offset: 3px; }
+
+.rf-feedback-button:disabled {
+  background: #c3ded8;
+  color: #315c55;
+  cursor: not-allowed;
+}
+
+.rf-table th:first-child { width: 16%; }
+.rf-table th:nth-child(2) { width: 23%; }
+.rf-table th:nth-child(3) { width: 23%; }
+.rf-table th:nth-child(4) { width: 23%; }
+.rf-table th:last-child { width: 15%; }
+
+/* Feedback dialog — positioned above the consultation table and notifications. */
+.rf-review-dialog {
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  box-sizing: border-box;
+  padding: 28px;
+  border: 1px solid #dae6e0;
+  border-radius: 16px;
+  background: #fff;
+  color: #193d3b;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  box-shadow: 0 16px 80px rgba(12, 42, 39, .23);
+  overflow-y: auto;
+}
+
+.rf-review-dialog * { box-sizing: border-box; }
+.rf-review-dialog::backdrop { background: rgba(10, 32, 30, .44); }
+.rf-dialog-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.rf-dialog-heading h2 { font-size: 25px; margin: 0; line-height: 1.25; letter-spacing: -.5px; }
+
+.rf-close {
+  flex: 0 0 36px;
+  height: 36px;
+  background: white;
+  border: 1px solid #dae6e0;
+  border-radius: 8px;
+  color: #193d3b;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.rf-review-doctor { color: #536764; margin: 0 0 22px; font-size: 14px; line-height: 1.5; }
+.rf-review-form { display: flex; flex-direction: column; gap: 18px; margin: 0; }
+.rf-review-field { display: flex; flex-direction: column; gap: 8px; }
+.rf-review-field label, .rf-rating-field legend { font-size: 14px; font-weight: 600; }
+
+.rf-review-field input, .rf-review-field textarea {
+  width: 100%;
+  padding: 12px 13px;
+  font: inherit;
+  font-size: 14px;
+  color: #193d3b;
+  border: 1px solid #cbdcd6;
+  border-radius: 8px;
+  background: white;
+}
+
+.rf-review-field textarea { min-height: 112px; resize: vertical; }
+.rf-review-field input:focus, .rf-review-field textarea:focus {
+  outline: 3px solid #e9f5f2;
+  border-color: #087b70;
+}
+
+.rf-review-count { align-self: flex-end; color: #536764; font-size: 12px; }
+.rf-rating-field { border: 0; margin: 0; padding: 0; min-width: 0; }
+.rf-rating-field legend { padding: 0; margin-bottom: 8px; }
+.rf-rating-stars { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.rf-star-option { position: relative; cursor: pointer; }
+.rf-star {
+  display: block;
+  color: #d6dedb;
+  font-size: 34px;
+  line-height: 1;
+  padding: 3px 2px;
+  border-radius: 5px;
+}
+
+.rf-star.selected { color: #b88327; }
+.rf-star-option:hover .rf-star { color: #b88327; }
+.rf-star-option input:focus-visible + .rf-star { outline: 2px solid #087b70; outline-offset: 2px; }
+.rf-rating-value { font-size: 12px; color: #536764; margin-left: 7px; }
+
+.rf-submit-review {
+  min-height: 46px;
+  width: 100%;
+  background: #087b70;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rf-submit-review:hover:not(:disabled) { background: #05665d; }
+.rf-submit-review:disabled, .rf-close:disabled { opacity: .65; cursor: not-allowed; }
+.rf-submit-review:focus-visible, .rf-close:focus-visible { outline: 3px solid #80c8b9; outline-offset: 3px; }
+.rf-warning { color: #a33333; background: #fff0f0; border-radius: 8px; padding: 10px 12px; font-size: 13px; margin: 0; }
+.rf-submitted-review { margin-top: 6px; font-size: 13px; line-height: 1.5; }
+.rf-submitted-rating { color: #a77320; letter-spacing: 1px; white-space: nowrap; }
+.rf-submitted-review p { margin: 4px 0 0; color: #536764; overflow-wrap: anywhere; white-space: pre-wrap; }
+.rf-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.rf-give-review > .rf-secondary { margin-top: 5px; }
+@media (max-width: 480px) { .rf-review-dialog { padding: 20px; } }

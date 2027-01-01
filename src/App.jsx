@@ -8,6 +8,7 @@ import Login from "./Components/Login/Login";
 import InstantConsultation from "./Components/InstantConsultationBooking/InstantConsultation";
 import AppointmentBooking from "./Components/AppointmentBooking/AppointmentBooking";
 import Notification from "./Components/Notification/Notification";
+import ReviewForm from "./Components/ReviewForm/ReviewForm";
 
 function App() {
   return (
@@ -18,7 +19,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Landing_Page/>}/>
           <Route path="/appointments" element={<AppointmentBooking/>} />
-          <Route path="/reviews" element={<h1>Reviews</h1>} />
+          <Route path="/reviews" element={<ReviewForm />} />
           <Route path="/signup" element={<Sign_Up/>} />
           <Route path="/login" element={<Login/>} />
           <Route path="/instant-consultation" element={<InstantConsultation />} />

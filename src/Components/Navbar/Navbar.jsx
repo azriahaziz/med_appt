@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import "./Navbar.css";
 
@@ -6,44 +6,63 @@ function Navbar() {
   const [isLoggedIn, setIsLoggedIn] = useState(
     () => Boolean(sessionStorage.getItem("auth-token"))
   );
-  const [username, setUsername] = useState(
-    () => (sessionStorage.getItem("email") || "").split("@")[0]
+  const [username, setUsername] = useState(() =>
+    sessionStorage.getItem("name") || (sessionStorage.getItem("email") || "").split("@")[0]
   );
+  const [showAccountMenu, setShowAccountMenu] = useState(false);
+  const accountMenuRef = useRef(null);
+  const accountButtonRef = useRef(null);
   const navigate = useNavigate();
   const location = useLocation();
 
   // Read the session again when the route changes or authentication changes.
   useEffect(() => {
     const syncAuth = () => {
-        const token = sessionStorage.getItem("auth-token");
-        const email = sessionStorage.getItem("email") || "";
-
-        setIsLoggedIn(Boolean(token));
-        setUsername(token ? email.split("@")[0] : "");
+      const loggedIn = Boolean(sessionStorage.getItem("auth-token"));
+      setIsLoggedIn(loggedIn);
+      setUsername(loggedIn
+        ? sessionStorage.getItem("name") || (sessionStorage.getItem("email") || "").split("@")[0]
+        : "");
+      if (!loggedIn) setShowAccountMenu(false);
     };
 
     syncAuth();
-
+    setShowAccountMenu(false);
     window.addEventListener("auth-change", syncAuth);
+    return () => window.removeEventListener("auth-change", syncAuth);
+  }, [location.pathname]);
 
-    return () => {
-        window.removeEventListener("auth-change", syncAuth);
-    };
-}, [location.pathname]);
-
-    function handleLogout() {
-        sessionStorage.removeItem("auth-token");
-        sessionStorage.removeItem("name");
-        sessionStorage.removeItem("phone");
-        sessionStorage.removeItem("email");
-
-        setIsLoggedIn(false);
-        setUsername("");
-
-        window.dispatchEvent(new Event("auth-change"));
-
-        navigate("/", { replace: true });
+  // Close the disclosure when the user clicks outside it or presses Escape.
+  useEffect(() => {
+    if (!showAccountMenu) return;
+    function handleOutsideClick(event) {
+      if (!accountMenuRef.current?.contains(event.target)) setShowAccountMenu(false);
     }
+    function handleEscape(event) {
+      if (event.key === "Escape") {
+        setShowAccountMenu(false);
+        accountButtonRef.current?.focus();
+      }
+    }
+    document.addEventListener("pointerdown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("pointerdown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [showAccountMenu]);
+
+  function handleLogout() {
+    // Clear only the keys associated with this app's authentication.
+    ["auth-token", "name", "phone", "email"].forEach((key) => {
+      sessionStorage.removeItem(key);
+    });
+    setIsLoggedIn(false);
+    setUsername("");
+    setShowAccountMenu(false);
+    window.dispatchEvent(new Event("auth-change"));
+    navigate("/", { replace: true });
+  }
 
   return (
     <div>
@@ -66,35 +85,43 @@ function Navbar() {
               <NavLink className="nav-link" to="/reviews">Reviews</NavLink>
             </div>
 
-            
             <div className="auth-actions">
-            {isLoggedIn ? (
+              {isLoggedIn ? (
                 <>
-                <span className="account-name">
-                    Welcome, {username}
-                </span>
-
-                <button
-                    type="button"
-                    className="button button-primary"
-                    onClick={handleLogout}
-                >
+                  <div className="account-dropdown" ref={accountMenuRef}>
+                    <button
+                      ref={accountButtonRef}
+                      type="button"
+                      className="account-trigger"
+                      aria-expanded={showAccountMenu}
+                      aria-controls="account-dropdown-links"
+                      onClick={() => setShowAccountMenu((previous) => !previous)}
+                    >
+                      <span className="account-welcome">Welcome, {username || "User"}</span>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </button>
+                    <div className="account-menu" id="account-dropdown-links" hidden={!showAccountMenu}>
+                      <NavLink className="account-menu-link" to="/profile" onClick={() => setShowAccountMenu(false)}>
+                        Your Profile
+                      </NavLink>
+                      <NavLink className="account-menu-link" to="/reports" onClick={() => setShowAccountMenu(false)}>
+                        Your Reports
+                      </NavLink>
+                    </div>
+                  </div>
+                  <button type="button" className="button button-primary" onClick={handleLogout}>
                     Logout
-                </button>
+                  </button>
                 </>
-            ) : (
+              ) : (
                 <>
-                <NavLink className="button button-secondary" to="/signup">
-                    Sign Up
-                </NavLink>
-
-                <NavLink className="button button-primary" to="/login">
-                    Login
-                </NavLink>
+                  <NavLink className="button button-secondary" to="/signup">Sign Up</NavLink>
+                  <NavLink className="button button-primary" to="/login">Login</NavLink>
                 </>
-            )}
+              )}
             </div>
-
           </div>
         </nav>
       </header>

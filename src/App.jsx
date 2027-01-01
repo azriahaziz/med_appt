@@ -9,6 +9,8 @@ import InstantConsultation from "./Components/InstantConsultationBooking/Instant
 import AppointmentBooking from "./Components/AppointmentBooking/AppointmentBooking";
 import Notification from "./Components/Notification/Notification";
 import ReviewForm from "./Components/ReviewForm/ReviewForm";
+import ProfileCard from "./Components/ProfileCard/ProfileCard";
+import ReportsLayout from "./Components/ReportsLayout/ReportsLayout";
 
 function App() {
   return (
@@ -23,6 +25,8 @@ function App() {
           <Route path="/signup" element={<Sign_Up/>} />
           <Route path="/login" element={<Login/>} />
           <Route path="/instant-consultation" element={<InstantConsultation />} />
+          <Route path="/profile" element={<ProfileCard />} />
+          <Route path="/reports" element={<ReportsLayout />} />
         </Routes>
         </Notification>
       </BrowserRouter>

@@ -125,13 +125,6 @@ a:focus-visible {
   outline: 3px solid #80c8b9;
   outline-offset: 3px;
 }
-
-.account-name {
-    font-size: 14px;
-    font-weight: 600;
-    color: #193d3b;
-    white-space: nowrap;
-}
 /* Keep all menu choices visible on smaller screens. */
 @media (max-width: 900px) {
   .navbar {
@@ -157,3 +150,72 @@ a:focus-visible {
   * { transition: none !important; }
 }
 
+
+/* Signed-in account dropdown */
+.account-dropdown { position: relative; min-width: 0; }
+.account-trigger {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 230px;
+  padding: 10px 9px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  background: white;
+  color: #193d3b;
+  cursor: pointer;
+}
+.account-trigger svg { flex-shrink: 0; }
+.account-welcome { text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-trigger:hover, .account-trigger[aria-expanded="true"] { background: #e9f5f2; color: #05665d; }
+.account-trigger:focus-visible, .account-menu-link:focus-visible, .auth-actions button:focus-visible {
+  outline: 3px solid #80c8b9;
+  outline-offset: 3px;
+}
+.account-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 20;
+  min-width: 184px;
+  padding: 6px;
+  border: 1px solid #dae6e0;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 10px 30px rgba(25,61,59,.13);
+}
+.account-menu[hidden] { display: none; }
+.account-menu-link {
+  display: block;
+  width: 100%;
+  padding: 12px 13px;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: #193d3b;
+  font: inherit;
+  font-size: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.account-menu-link:hover:not(:disabled), .account-menu-link[aria-current="page"] { background: #e9f5f2; color: #05665d; }
+.account-menu-link:disabled { color: #83928f; cursor: not-allowed; }
+.auth-actions > button { cursor: pointer; font-family: inherit; }
+@media (max-width: 1100px) {
+  .navbar { grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; }
+  .nav-links { justify-content: center; }
+  .nav-link { padding-inline: 12px; }
+  .account-trigger { max-width: 160px; }
+}
+@media (max-width: 900px) {
+  .navbar { grid-template-columns: 1fr auto; }
+  .nav-links { justify-content: flex-start; }
+}
+@media (max-width: 480px) {
+  .navbar { grid-template-columns: 1fr; }
+  .account-menu { right: auto; left: 0; }
+  .auth-actions { flex-wrap: wrap; }
+}

@@ -1,0 +1,90 @@
+/* StayHealthy reports — matches the reviews page */
+.rl-page, .rl-page * { box-sizing: border-box; }
+.rl-page {
+  max-width: 1344px;
+  margin: 0 auto;
+  padding: 48px 32px 64px;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  color: #193d3b;
+}
+
+.rl-heading h1 {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.13;
+  font-weight: 700;
+  letter-spacing: -1.9px;
+}
+
+.rl-heading p {
+  margin: 10px 0 24px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #536764;
+}
+
+.rl-table-card {
+  background: white;
+  border: 1px solid #dae6e0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(25, 61, 59, .035);
+}
+
+.rl-table-scroll { overflow-x: auto; }
+.rl-table-scroll:focus-visible { outline: 2px solid #087b70; outline-offset: -2px; }
+.rl-table {
+  width: 100%;
+  min-width: 790px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.rl-table th {
+  font-weight: 600;
+  background: #f4f8f6;
+  border-bottom: 1px solid #e4ebe8;
+  padding: 16px 14px;
+  color: #536764;
+}
+.rl-table td { padding: 22px 14px; vertical-align: middle; border-bottom: 1px solid #e4ebe8; }
+.rl-table tr:last-child td { border-bottom: 0; }
+.rl-table th:first-child, .rl-table td:first-child { padding-left: 22px; }
+.rl-table th:last-child, .rl-table td:last-child { padding-right: 22px; }
+.rl-table th:first-child { width: 15%; }
+.rl-table th:nth-child(2) { width: 22%; }
+.rl-table th:nth-child(3) { width: 23%; }
+.rl-table th:nth-child(4) { width: 18%; }
+.rl-table th:last-child { width: 22%; }
+
+.rl-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 15px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.rl-button svg { flex-shrink: 0; }
+.rl-view { background: #087b70; color: white; }
+.rl-view:hover { background: #05665d; }
+.rl-download { background: white; color: #05665d; border-color: #bdd8d1; }
+.rl-download:hover { background: #e9f5f2; border-color: #087b70; }
+.rl-button:focus-visible { outline: 3px solid #80c8b9; outline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .rl-page { padding: 34px 24px 40px; }
+  .rl-heading h1 { font-size: 37px; }
+}
+@media (max-width: 520px) {
+  .rl-page { padding: 28px 16px 38px; }
+  .rl-heading h1 { font-size: 32px; letter-spacing: -1px; }
+}

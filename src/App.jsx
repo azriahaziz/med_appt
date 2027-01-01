@@ -7,13 +7,14 @@ import Sign_Up from "./Components/Sign_Up/Sign_Up";
 import Login from "./Components/Login/Login";
 import InstantConsultation from "./Components/InstantConsultationBooking/InstantConsultation";
 import AppointmentBooking from "./Components/AppointmentBooking/AppointmentBooking";
+import Notification from "./Components/Notification/Notification";
 
 function App() {
   return (
     <>
       <BrowserRouter>
-        <Navbar />
-
+        {/*<Navbar />*/}
+        <Notification>
         <Routes>
           <Route path="/" element={<Landing_Page/>}/>
           <Route path="/appointments" element={<AppointmentBooking/>} />
@@ -22,7 +23,7 @@ function App() {
           <Route path="/login" element={<Login/>} />
           <Route path="/instant-consultation" element={<InstantConsultation />} />
         </Routes>
-
+        </Notification>
       </BrowserRouter>
     </>
   );

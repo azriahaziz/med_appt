@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import FindDoctorSearch from "../FindDoctorSearch/FindDoctorSearch";
 import DoctorCard from "../DoctorCard/DoctorCard";
+import { useAppointmentNotifications } from "../Notification/Notification";
 import "./AppointmentBooking.css";
 
 // Fictional sample records from the original StayHealthy appointment page.
@@ -40,14 +41,24 @@ const SAMPLE_DOCTORS = [
 
 function AppointmentBooking({ doctors = SAMPLE_DOCTORS, onBookAppointment, onCancelAppointment }) {
   const [selectedSpecialty, setSelectedSpecialty] = useState("");
-  // Keep bookings by doctor ID, even when a search temporarily hides a card.
-  const [appointments, setAppointments] = useState({});
+  // Use shared state when Notification wraps the app; otherwise use local state.
+  const notification = useAppointmentNotifications();
+  const [localAppointments, setLocalAppointments] = useState({});
+  const appointments = notification?.appointments ?? localAppointments;
 
   function updateAppointment(doctorId, appointment) {
-    setAppointments((previous) => {
+    const details = appointment
+      ? { ...appointment, isDemo: !onBookAppointment }
+      : null;
+    if (notification) {
+      notification.updateAppointment(doctorId, details);
+      return;
+    }
+
+    setLocalAppointments((previous) => {
       const next = { ...previous };
-      if (appointment) {
-        next[doctorId] = appointment;
+      if (details) {
+        next[doctorId] = details;
       } else {
         delete next[doctorId];
       }

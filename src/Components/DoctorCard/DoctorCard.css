@@ -226,3 +226,55 @@
 @media (prefers-reduced-motion: reduce) {
   .dc-book-button { transition: none; }
 }
+
+/* Booked appointment and cancellation states */
+.dc-booked-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: #e9f5f2;
+  border: 1px solid #cee5dd;
+  border-radius: 9px;
+  padding: 13px 14px;
+  margin-bottom: 12px;
+  color: #05665d;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.dc-booked-info span { color: #536764; }
+
+.dc-cancel-button {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #b94949;
+  border-radius: 9px;
+  background: #fff;
+  color: #a33333;
+  padding: 10px 17px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dc-cancel-button:hover:not(:disabled) { background: #fff0f0; }
+.dc-cancel-button:focus-visible {
+  outline: 3px solid #e8a7a7;
+  outline-offset: 3px;
+}
+
+.dc-card button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.dc-status,
+.dc-error {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 10px 0 0;
+}
+
+.dc-status { color: #05665d; }
+.dc-error { color: #a33333; }

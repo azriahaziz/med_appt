@@ -38,8 +38,22 @@ const SAMPLE_DOCTORS = [
   },
 ];
 
-function AppointmentBooking({ doctors = SAMPLE_DOCTORS, onBookAppointment }) {
+function AppointmentBooking({ doctors = SAMPLE_DOCTORS, onBookAppointment, onCancelAppointment }) {
   const [selectedSpecialty, setSelectedSpecialty] = useState("");
+  // Keep bookings by doctor ID, even when a search temporarily hides a card.
+  const [appointments, setAppointments] = useState({});
+
+  function updateAppointment(doctorId, appointment) {
+    setAppointments((previous) => {
+      const next = { ...previous };
+      if (appointment) {
+        next[doctorId] = appointment;
+      } else {
+        delete next[doctorId];
+      }
+      return next;
+    });
+  }
 
   // Show specialties which have at least one doctor in this directory.
   const availableSpecialties = [
@@ -84,7 +98,10 @@ function AppointmentBooking({ doctors = SAMPLE_DOCTORS, onBookAppointment }) {
               <DoctorCard
                 key={doctor.id}
                 {...doctor}
+                appointment={appointments[doctor.id] ?? null}
+                onAppointmentChange={(appointment) => updateAppointment(doctor.id, appointment)}
                 onBookAppointment={onBookAppointment}
+                onCancelAppointment={onCancelAppointment}
               />
             ))}
           </div>

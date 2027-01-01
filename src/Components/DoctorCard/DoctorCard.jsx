@@ -15,6 +15,9 @@ function DoctorCard({
   portrait = 1,
   careerProfile,
   onBookAppointment,
+  onCancelAppointment,
+  appointment: controlledAppointment,
+  onAppointmentChange,
 }) {
   const doctorSpecialty = specialty || speciality || "General Physician";
   const doctorRating = rating ?? ratings ?? 4.9;
@@ -24,6 +27,23 @@ function DoctorCard({
   const headingId = useId();
   const bookingId = useId();
   const [bookingVersion, setBookingVersion] = useState(0);
+  const [localAppointment, setLocalAppointment] = useState(null);
+  const [isBooking, setIsBooking] = useState(false);
+  const [isCancelling, setIsCancelling] = useState(false);
+  const [status, setStatus] = useState("");
+  const [error, setError] = useState("");
+
+  // Use parent state when provided, otherwise keep the booking in this card.
+  const appointment = controlledAppointment === undefined
+    ? localAppointment
+    : controlledAppointment;
+
+  function updateAppointment(nextAppointment) {
+    if (controlledAppointment === undefined) {
+      setLocalAppointment(nextAppointment);
+    }
+    onAppointmentChange?.(nextAppointment);
+  }
 
   const doctor = {
     id,
@@ -35,8 +55,52 @@ function DoctorCard({
 
   // Open and reset the reusable AppointmentForm component.
   function handleBookAppointment() {
+    if (appointment || isBooking) return;
+    setStatus("");
+    setError("");
     setBookingVersion((previous) => previous + 1);
     dialogRef.current?.showModal();
+  }
+
+  // Called only after the appointment form passes validation.
+  async function handleConfirmAppointment(details) {
+    if (appointment || isBooking) {
+      throw new Error("An appointment already exists or is being booked.");
+    }
+
+    setIsBooking(true);
+    try {
+      // Optional callback for a future backend integration.
+      await onBookAppointment?.(details);
+      updateAppointment(details);
+      setStatus(onBookAppointment ? "Appointment booked." : "Demo appointment booked.");
+      dialogRef.current?.close();
+    } finally {
+      setIsBooking(false);
+    }
+  }
+
+  // Cancel an existing appointment and restore the booking button.
+  async function handleCancelAppointment() {
+    if (!appointment || isCancelling) return;
+    if (!window.confirm("Cancel your appointment with " + name + "?")) return;
+
+    setIsCancelling(true);
+    setError("");
+    setStatus("");
+
+    try {
+      if (onBookAppointment && !onCancelAppointment) {
+        throw new Error("Cancellation service is not configured.");
+      }
+      await onCancelAppointment?.(appointment);
+      updateAppointment(null);
+      setStatus(onCancelAppointment ? "Appointment cancelled." : "Demo appointment cancelled.");
+    } catch (err) {
+      setError(err?.message || "Unable to cancel the appointment. Please try again.");
+    } finally {
+      setIsCancelling(false);
+    }
   }
 
   return (
@@ -81,22 +145,49 @@ function DoctorCard({
         </div>
       </div>
 
-      {/* Book appointment button */}
-      <button type="button" className="dc-book-button" onClick={handleBookAppointment}>
-        Book appointment
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </button>
+      {/* Switch between booking and cancellation when an appointment exists. */}
+      {appointment ? (
+        <>
+          <div className="dc-booked-info">
+            <strong>{onBookAppointment ? "Appointment booked" : "Demo appointment booked"}</strong>
+            <span>Date: {appointment.appointmentDate}</span>
+            <span>Time: {appointment.appointmentTime}</span>
+          </div>
+          <button
+            type="button"
+            className="dc-cancel-button"
+            onClick={handleCancelAppointment}
+            disabled={isCancelling}
+          >
+            {isCancelling ? "Cancelling..." : "Cancel appointment"}
+          </button>
+        </>
+      ) : (
+        <button type="button" className="dc-book-button" onClick={handleBookAppointment} disabled={isBooking}>
+          Book appointment
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+      )}
+
+      {status && <p className="dc-status" role="status">{status}</p>}
+      {error && <p className="dc-error" role="alert">{error}</p>}
 
       {/* Reusable appointment booking form */}
-      <dialog ref={dialogRef} className="dc-dialog" aria-labelledby={bookingId}>
+      <dialog
+        ref={dialogRef}
+        className="dc-dialog"
+        aria-labelledby={bookingId}
+        onCancel={(event) => { if (isBooking) event.preventDefault(); }}
+      >
         <div className="dc-dialog-header">
           <h2 id={bookingId}>Book an appointment</h2>
           <button
             type="button"
             aria-label="Close booking"
             className="dc-close-button"
+            disabled={isBooking}
             onClick={() => dialogRef.current?.close()}
           >
             &times;
@@ -106,7 +197,7 @@ function DoctorCard({
         <AppointmentForm
           key={bookingVersion}
           doctor={doctor}
-          onSubmitAppointment={onBookAppointment}
+          onSubmitAppointment={handleConfirmAppointment}
           onCancel={() => dialogRef.current?.close()}
         />
       </dialog>
